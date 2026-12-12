@@ -44,7 +44,21 @@
     max-camera-orbit="auto auto auto"
     style="width:100%; height:80vh;">
   </model-viewer>
+<p id="status">Loading lamp...</p>
 
+<script>
+const viewer = document.getElementById("lamp");
+const status = document.getElementById("status");
+
+viewer.addEventListener("load", () => {
+  status.textContent = "Lamp loaded successfully!";
+});
+
+viewer.addEventListener("error", (event) => {
+  status.textContent = "Loading error: " + event.detail.type;
+  console.error(event.detail);
+});
+</script>
 </body>
 
 </html>
